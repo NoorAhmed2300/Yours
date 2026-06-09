@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beautiful Flowers For My Love</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(to bottom, #07020d 0%, #020005 100%);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+        }
+
+        /* Night Stars Background Effect */
+        .stars-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px);
+            background-size: 300px 300px, 200px 200px;
+            opacity: 0.3;
+        }
+
+        /* Main Garden Container */
+        .garden-frame {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            height: 85vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        /* Flower Bunch Base & Sway Animation */
+        .flower-bunch {
+            position: absolute;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform-origin: bottom center;
+            animation: windSway 4s ease-in-out infinite alternate;
+        }
+
+        /* 7 Dense Flower Bunches Placements to Fill the Screen */
+        .fb-1 { left: 45%; transform: scale(1.1); animation-delay: 0s; z-index: 5; }
+        .fb-2 { left: 28%; transform: scale(0.9); animation-delay: -1s; z-index: 4; }
+        .fb-3 { left: 62%; transform: scale(0.95); animation-delay: -2s; z-index: 4; }
+        .fb-4 { left: 12%; transform: scale(0.75); animation-delay: -0.5s; z-index: 3; }
+        .fb-5 { left: 78%; transform: scale(0.8); animation-delay: -1.5s; z-index: 3; }
+        .fb-6 { left: 37%; transform: scale(0.85); animation-delay: -0.8s; z-index: 2; }
+        .fb-7 { left: 53%; transform: scale(0.85); animation-delay: -2.3s; z-index: 2; }
+
+        /* Stems */
+        .stem {
+            width: 7px;
+            height: 280px;
+            background: linear-gradient(to top, #0b2e13, #1e6f2d);
+            border-radius: 4px;
+            position: relative;
+            box-shadow: 0 0 8px rgba(30, 111, 45, 0.3);
+        }
+        .fb-2 .stem { height: 220px; }
+        .fb-3 .stem { height: 240px; }
+        .fb-4 .stem { height: 180px; }
+        .fb-5 .stem { height: 190px; }
+        .fb-6 .stem { height: 210px; }
+        .fb-7 .stem { height: 215px; }
+
+        /* Neon Red/Orange Glowing Flowers */
+        .main-flower {
+            width: 46px;
+            height: 46px;
+            background: radial-gradient(circle at center, #ff8080, #ff1e1e 70%);
+            border-radius: 50% 50% 0 50%;
+            transform: rotate(-45deg);
+            position: absolute;
+            top: -38px;
+            left: -20px;
+            box-shadow: 0 0 30px #ff1e1e, inset 0 0 10px #ffb3b3;
+            animation: pulseGlow 2s infinite alternate;
+        }
+
+        /* Side Buds on Stems */
+        .side-bud-left, .side-bud-right {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle at center, #ff9999, #ff3333 70%);
+            border-radius: 50% 50% 0 50%;
+            box-shadow: 0 0 15px #ff3333;
+        }
+        .side-bud-left { top: 50px; left: -25px; transform: rotate(-90deg); }
+        .side-bud-right { top: 80px; right: -25px; transform: rotate(0deg); }
+
+        /* Leaves */
+        .leaf {
+            position: absolute;
+            width: 32px;
+            height: 14px;
+            background: linear-gradient(to right, #195b25, #278f39);
+            border-radius: 100px 0;
+            transform-origin: left center;
+        }
+        .leaf-left { left: -26px; transform: rotate(-25deg); }
+        .leaf-right { right: -32px; transform: rotate(205deg); }
+        .pos-1 { bottom: 50px; }
+        .pos-2 { bottom: 110px; }
+        .pos-3 { bottom: 160px; }
+
+        /* Background Grass Matrix */
+        .grass-blade {
+            position: absolute;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to top, #051a0b, #11401a);
+            border-radius: 4px 4px 0 0;
+            transform-origin: bottom center;
+            animation: windSway 3.5s ease-in-out infinite alternate;
+        }
+
+        /* Romantic Love Notes Bubbles (Exactly like the photo) */
+        .love-bubble {
+            position: absolute;
+            background: rgba(255, 30, 80, 0.05);
+            border: 1.5px solid #ff1e1e;
+            padding: 10px 22px;
+            border-radius: 25px;
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            box-shadow: 0 0 20px rgba(255, 30, 80, 0.4), inset 0 0 10px rgba(255, 30, 80, 0.1);
+            white-space: nowrap;
+            animation: floatUpDown 4.5s ease-in-out infinite alternate;
+            z-index: 20;
+        }
+        .note-1 { top: 12%; left: 8%; animation-delay: 0s; }
+        .note-2 { top: 45%; left: 5%; animation-delay: -1.2s; }
+        .note-3 { top: 18%; right: 10%; animation-delay: -2.5s; }
+        .note-4 { top: 52%; right: 6%; animation-delay: -0.6s; }
+        .note-5 { top: 7%; left: 40%; animation-delay: -1.8s; }
+
+        /* Animations Logic */
+        @keyframes windSway {
+            0% { transform: rotate(-3deg); }
+            100% { transform: rotate(3deg); }
+        }
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 15px #ff1e1e; }
+            100% { box-shadow: 0 0 35px #ff1e1e, 0 0 12px #ff8080; }
+        }
+        @keyframes floatUpDown {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-15px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars-bg"></div>
+
+    <!-- 5 Romantic Text Bubbles Filled Up -->
+    <div class="love-bubble note-1">You are my favorite person ❤️</div>
+    <div class="love-bubble note-2">You make my world brighter ✨</div>
+    <div class="love-bubble note-3">I'm lucky to have you 🫂</div>
+    <div class="love-bubble note-4">Every flower reminds me of you 🌹</div>
+    <div class="love-bubble note-5">I coded these flowers just for you 🌸💻</div>
+
+    <div class="garden-frame" id="garden">
+        <!-- 7 Dense Bunches Grid -->
+        <div class="flower-bunch fb-1">
+            <div class="main-flower"></div>
+            <div class="stem">
+                <div class="side-bud-left"></div>
+                <div class="side-bud-right"></div>
+                <div class="leaf leaf-left pos-1"></div>
+                <div class="leaf leaf-right pos-2"></div>
+                <div class="leaf leaf-left pos-3"></div>
+            </div>
+        </div>
+
+        <div class="flower-bunch fb-2">
+            <div class="main-flower"></div>
+            <div class="stem">
+                <div class="side-bud-left"></div>
+                <div class="leaf leaf-left pos-1"></div>
+                <div class="leaf leaf-right pos-2"></div>
+            </div>
+        </div>
+
+        <div class="flower-bunch fb-3">
+            <div class="main-flower"></div>
+            <div class="stem">
+                <div class="side-bud-right"></div>
+                <div class="leaf leaf-right pos-1"></div>
+                <div class="leaf leaf-left pos-2"></div>
+            </div>
+        </div>
+
+        <div class="flower-bunch fb-4">
+            <div class="main-flower"></div>
+            <div class="stem">
+                <div class="leaf leaf-left pos-1"></div>
+                <div class="leaf leaf-right pos-2"></div>
+            </div>
+        </div>
+
+        <div class="flower-bunch fb-5">
+            <div class="main-flower"></div>
+            <div class="stem">
+                <div class="leaf leaf-right pos-1"></div>
+                <div class="leaf leaf-left pos-2"></div>
+            </div>
+        </div>
+
+        <div class="flower-bunch fb-6">
+            <div class="main-flower"></div>
+            <div class="stem">
+                <div class="leaf leaf-left pos-1"></div>
+                <div class="leaf leaf-right pos-2"></div>
+            </div>
+        </div>
+
+        <div class="flower-bunch fb-7">
+            <div class="main-flower"></div>
+            <div class="stem">
+                <div class="leaf leaf-right pos-1"></div>
+                <div class="leaf leaf-left pos-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Generating 65 dense grass blades dynamically
+        const garden = document.getElementById('garden');
+        const totalGrass = 65;
+
+        for (let i = 0; i < totalGrass; i++) {
+            const blade = document.createElement('div');
+            blade.classList.add('grass-blade');
+            
+            const height = Math.floor(Math.random() * 150) + 60; 
+            const leftPosition = Math.floor(Math.random() * 100);
+            const skew = Math.floor(Math.random() * 26) - 13;
+            const delay = (Math.random() * 2.5).toFixed(2);
+            
+            blade.style.height = `${height}px`;
+            blade.style.left = `${leftPosition}%`;
+            blade.style.transform = `rotate(${skew}deg)`;
+            blade.style.animationDelay = `-${delay}s`;
+            blade.style.zIndex = Math.random() > 0.4 ? '6' : '1';
+
+            garden.appendChild(blade);
+        }
+    </script>
+</body>
+</html>
